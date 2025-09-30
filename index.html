@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+     <!-- Navigation Header -->
+    <header class="app-header">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">💰</div>
+                <span>ExpenseFlow</span>
+            </div>
+            <div class="nav-info">
+                <div class="status-indicator">
+                    <div class="status-dot"></div>
+                    <span>Auto-saved</span>
+                </div>
+                <span id="lastUpdated">Last updated: Now</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Application -->
+    <main class="main-container">
+        <!-- Left Column: Dashboard & Form -->
+        <div class="main-content">
+            <!-- Dashboard Stats -->
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-title">Total Spent</div>
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #ef4444, #dc2626); color: white;">📊</div>
+                    </div>
+                    <div class="stat-value" style="color: var(--danger-500);" id="totalSpent">$0.00</div>
+                    <div class="stat-change" id="totalChange">
+                        <span>●</span> This month
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-title">Transactions</div>
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #3b82f6, #2563eb); color: white;">📝</div>
+                    </div>
+                    <div class="stat-value" style="color: var(--primary-600);" id="totalTransactions">0</div>
+                    <div class="stat-change positive" id="transactionChange">
+                        <span>+</span> 0 this week
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div class="stat-title">Avg Per Day</div>
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #10b981, #059669); color: white;">📈</div>
+                    </div>
+                    <div class="stat-value" style="color: var(--success-600);" id="avgPerDay">$0.00</div>
+                    <div class="stat-change" id="avgChange">
+                        <span>●</span> Last 7 days
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Expense Form -->
+            <div class="form-section">
+                <div class="form-header">
+                    <h2 class="form-title">Add New Expense</h2>
+                    <p class="form-subtitle">Track your spending with detailed categorization</p>
+                </div>
+                <div class="form-content">
+                    <form id="expenseForm">
+                        <div class="form-grid">
+                            <div class="form-group full-width">
+                                <label class="form-label required" for="description">Description</label>
+                                <input type="text" id="description" class="form-input" placeholder="What did you spend money on?" required maxlength="100">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label required" for="amount">Amount</label>
+                                <input type="number" id="amount" class="form-input" step="0.01" min="0" placeholder="0.00" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label required" for="category">Category</label>
+                                <select id="category" class="form-select" required>
+                                    <option value="">Select category</option>
+                                    <option value="food">🍕 Food & Dining</option>
+                                    <option value="transportation">🚗 Transportation</option>
+                                    <option value="shopping">🛍️ Shopping</option>
+                                    <option value="entertainment">🎬 Entertainment</option>
+                                    <option value="bills">💡 Bills & Utilities</option>
+                                    <option value="healthcare">🏥 Healthcare</option>
+                                    <option value="education">📚 Education</option>
+                                    <option value="other">📦 Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label required" for="date">Date</label>
+                                <input type="date" id="date" class="form-input" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="primary-btn" id="submitBtn">
+                            <span>Add Expense</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Expenses List -->
+            <div class="expenses-section">
+                <div class="expenses-header">
+                    <h2 class="expenses-title">Recent Expenses</h2>
+                    <span class="expenses-count" id="expensesCount">0 transactions</span>
+                </div>
+                <div class="expenses-list" id="expensesList">
+                    <div class="empty-state">
+                        <div class="empty-icon">💸</div>
+                        <div class="empty-title">No expenses yet</div>
+                        <div class="empty-description">Start by adding your first expense above to begin tracking your spending</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Sidebar: Filters & Controls -->
+        <div class="sidebar">
+            <!-- Search & Filter -->
+            <div class="sidebar-section">
+                <div class="sidebar-header">
+                    <h3 class="sidebar-title">Search & Filter</h3>
+                </div>
+                <div class="sidebar-content">
+                    <div class="filter-group">
+                        <label class="filter-label" for="searchInput">Search expenses</label>
+                        <input type="text" id="searchInput" class="filter-input" placeholder="Search by description...">
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label" for="categoryFilter">Category</label>
+                        <select id="categoryFilter" class="filter-select">
+                            <option value="">All categories</option>
+                            <option value="food">🍕 Food & Dining</option>
+                            <option value="transportation">🚗 Transportation</option>
+                            <option value="shopping">🛍️ Shopping</option>
+                            <option value="entertainment">🎬 Entertainment</option>
+                            <option value="bills">💡 Bills & Utilities</option>
+                            <option value="healthcare">🏥 Healthcare</option>
+                            <option value="education">📚 Education</option>
+                            <option value="other">📦 Other</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label class="filter-label">Date Range</label>
+                        <div class="date-range-grid">
+                            <input type="date" id="dateFrom" class="filter-input" placeholder="From">
+                            <input type="date" id="dateTo" class="filter-input" placeholder="To">
+                        </div>
+                    </div>
+
+                    <button type="button" class="secondary-btn" id="clearFilters" style="width: 100%; margin-top: 8px;">
+                        Clear Filters
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="sidebar-section">
+                <div class="sidebar-header">
+                    <h3 class="sidebar-title">Data Management</h3>
+                </div>
+                <div class="sidebar-content">
+                    <button type="button" class="secondary-btn danger-btn" id="clearAllBtn" style="width: 100%;">
+                        🗑️ Clear All Data
+                    </button>
+                    <p style="font-size: 12px; color: var(--gray-500); margin-top: 8px; text-align: center;">
+                        This action cannot be undone
+                    </p>
+                </div>
+            </div>
+
+            <!-- Analytics Summary -->
+            <div class="sidebar-section">
+                <div class="sidebar-header">
+                    <h3 class="sidebar-title">Quick Insights</h3>
+                </div>
+                <div class="sidebar-content">
+                    <div style="display: flex; flex-direction: column; gap: 12px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 13px; color: var(--gray-600);">Most expensive</span>
+                            <span style="font-size: 13px; font-weight: 600;" id="mostExpensive">-</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 13px; color: var(--gray-600);">Top category</span>
+                            <span style="font-size: 13px; font-weight: 600;" id="topCategory">-</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 13px; color: var(--gray-600);">This week</span>
+                            <span style="font-size: 13px; font-weight: 600;" id="thisWeek">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src = "script.js"></script>
+</body>
+</html>
